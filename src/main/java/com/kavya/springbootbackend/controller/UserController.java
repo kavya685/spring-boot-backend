@@ -5,6 +5,7 @@ import com.kavya.springbootbackend.dto.UserResponse;
 import com.kavya.springbootbackend.entity.User;
 import com.kavya.springbootbackend.exception.ResourceNotFoundException;
 import com.kavya.springbootbackend.mapper.UserMapper;
+import io.swagger.v3.oas.annotations.Operation;
 import jakarta.validation.Valid;
 import lombok.Getter;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -18,6 +19,7 @@ public class UserController {
     private UserMapper userMapper;
 
     @GetMapping("/")
+    @Operation(summary = "Home Page", description = "Returns home page")
     public String hello() {
         return "homepage";
     }
