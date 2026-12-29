@@ -38,7 +38,8 @@ public class UserController {
     @PostMapping("/")
     public UserResponse createUser(@RequestBody @Valid UserRequest request) {
         User user = userMapper.toUser(request);
-        return userMapper.toUserResponse(user);
+        User savedUser = userRepository.save(user);
+        return userMapper.toUserResponse(savedUser);
     }
 
     @PutMapping("/{id}")
